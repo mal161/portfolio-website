@@ -34,6 +34,15 @@ const projects = [
     solution: 'Jasiri Web Studios is an in-progress product exploring a focused set of digital tools through an iterative product-development process.',
     outcome: 'The work is ongoing. More implementation detail and product outcomes will be added as the project develops.',
     stack: ['React', 'Node.js', 'Supabase']
+  },
+  {
+    id: 'kodiora', number: '04', category: 'PRODUCT DESIGN', year: '2026', title: 'Kodiora', subtitle: 'Property operations, simplified',
+    description: 'Kodiora is a property management platform concept for keeping property portfolios, units, leases, and teams connected in one workspace.', image: '/assets/kodiora.png', imageAlt: 'Kodiora property management landing page with a property portfolio overview and connected records.', imageWidth: 1894, imageHeight: 994,
+    tags: ['Property management', 'Product design', 'Web platform'],
+    challenge: 'Property teams need a clearer view of their portfolios and the records, leases, and people connected to each property.',
+    solution: 'Kodiora presents a shared workspace for property portfolio records, connected lease information, and team access.',
+    outcome: 'A focused product concept that brings core property operations into a single, easy-to-understand experience.',
+    stack: ['Property portfolios', 'Lease records', 'Team access']
   }
 ];
 
@@ -160,9 +169,9 @@ function CaseStudy({ project, onClose, onNext, onPrev }) {
   }, [onClose, onNext, onPrev]);
   return <div className="case-overlay" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
     <article className="case-panel" role="dialog" aria-modal="true" aria-labelledby="case-title">
-      <div className="case-topbar"><span className="eyebrow">SELECTED WORK <span className="case-dot">●</span> {project.number} / 03</span><button className="icon-button" onClick={onClose} aria-label="Close case study"><X size={19} /></button></div>
+      <div className="case-topbar"><span className="eyebrow">SELECTED WORK <span className="case-dot">●</span> {project.number} / {String(projects.length).padStart(2, '0')}</span><button className="icon-button" onClick={onClose} aria-label="Close case study"><X size={19} /></button></div>
       <div className="case-scroll"><div className={`case-art ${!project.image ? 'case-art-empty' : ''}`}>{project.image ? <img src={project.image} alt={project.imageAlt} width={project.imageWidth} height={project.imageHeight} decoding="async" /> : <div className="case-art-placeholder"><span>IN DEVELOPMENT</span><Layers3 size={44} /></div>}<span className="case-art-caption">{project.category} <span>—</span> {project.year}</span></div>
-        <div className="case-heading-row"><div><div className="eyebrow">{project.category} / {project.year}</div><h2 id="case-title">{project.title}<span>.</span></h2><p className="case-subtitle">{project.subtitle}</p></div><div className="case-counter">{project.number}<span> / 03</span></div></div>
+        <div className="case-heading-row"><div><div className="eyebrow">{project.category} / {project.year}</div><h2 id="case-title">{project.title}<span>.</span></h2><p className="case-subtitle">{project.subtitle}</p></div><div className="case-counter">{project.number}<span> / {String(projects.length).padStart(2, '0')}</span></div></div>
         <div className="case-description">{project.description}</div>
         <div className="case-story"><div className="story-block"><span className="story-index">01</span><div><h3>The challenge</h3><p>{project.challenge}</p></div></div><div className="story-block"><span className="story-index">02</span><div><h3>The approach</h3><p>{project.solution}</p></div></div><div className="story-block"><span className="story-index">03</span><div><h3>The result</h3><p>{project.outcome}</p></div></div></div>
         <div className="case-stack"><span className="eyebrow">BUILT WITH</span><div className="tag-list">{project.stack.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div></div>
