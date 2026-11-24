@@ -43,6 +43,15 @@ const projects = [
     solution: 'Kodiora presents a shared workspace for property portfolio records, connected lease information, and team access.',
     outcome: 'A focused product concept that brings core property operations into a single, easy-to-understand experience.',
     stack: ['Property portfolios', 'Lease records', 'Team access']
+  },
+  {
+    id: 'pigtrack', number: '05', category: 'PRODUCT ENGINEERING', year: '2026', title: 'PigTrack', subtitle: 'Offline-first pig farm management app',
+    description: 'PigTrack is an installable web app for a family pig farm in Kenya: herd, breeding, health, feed and money records kept on the phone and synced to Supabase when there is signal.', image: '/assets/pigtrack.png', imageAlt: 'PigTrack farm dashboard showing pigs on farm, monthly profit, breeding status and reminders due this week.', imageWidth: 1896, imageHeight: 940,
+    tags: ['React', 'TypeScript', 'PWA', 'Supabase', 'Tailwind CSS'],
+    challenge: 'A small family farm run by one manager needed to stop relying on memory and paper: which sows are due, what treatments are coming up, how much feed is left, and whether the pigs actually make money — often with weak mobile signal in the pig house.',
+    solution: 'Built an offline-first PWA where every record saves to the phone (IndexedDB) and syncs to Supabase in the background, with row-level security, automatic breeding and health reminders (114-day gestation, heat checks, iron and weaning), daily push notifications, and a pig-business ledger kept separate from household spending. Designed phone-first, with a sidebar layout for laptops.',
+    outcome: 'A working farm system in KSh with M-Pesa references, reports for profit and cost per pig, CSV and backup exports, and a test suite covering the sync and farm logic — deployable at no monthly cost.',
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Dexie (IndexedDB)', 'Supabase', 'Web Push', 'Vitest']
   }
 ];
 
@@ -188,7 +197,7 @@ function Projects() {
   const close = () => setActive(null);
   const current = projects.find((project) => project.id === active);
   return <section id="projects" className="section projects-section" aria-labelledby="projects-title"><SectionMarker number="02">A FEW THINGS I'VE MADE</SectionMarker>
-    <div className="projects-heading"><div><div className="eyebrow">THOUGHTFULLY BUILT, MADE TO WORK</div><h2 id="projects-title">Selected <span>work.</span></h2></div><p>Software projects spanning parking operations, e-commerce, APIs, and product management.</p></div>
+    <div className="projects-heading"><div><div className="eyebrow">THOUGHTFULLY BUILT, MADE TO WORK</div><h2 id="projects-title">Selected <span>work.</span></h2></div><p>Software projects spanning parking operations, e-commerce, farm management, APIs, and product management.</p></div>
     <div className="project-list">{projects.map((project) => <article className="project-card" key={project.id}>
       <button className="project-visual" onClick={() => select(project.id)} aria-label={`Open ${project.title} case study`}><div className={`project-image ${project.image ? '' : 'project-image-empty'}`}>{project.image ? <img src={project.image} alt={project.imageAlt} width={project.imageWidth} height={project.imageHeight} decoding="async" loading="lazy" /> : <div className="project-soon"><span>MEDIA COMING SOON</span><Layers3 size={42} /><span>JASIRI / 2026</span></div>}</div><span className="visual-topline"><span>AM / WORK—{project.number}</span><span>↗</span></span><span className="visual-open"><span>VIEW CASE STUDY</span><ArrowUpRight size={14} /></span><span className="project-image-shade" /></button>
       <div className="project-info"><div className="project-meta"><span><i>{project.number}</i> / {project.category}</span><span>{project.year}</span></div><button className="project-title-button" onClick={() => select(project.id)}><h3>{project.title}</h3><ArrowUpRight size={20} /></button><div className="project-subtitle">{project.subtitle}</div><p className="project-description">{project.description}</p><div className="project-bottom"><div className="tag-list">{project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div><button className="text-link" onClick={() => select(project.id)}>EXPLORE PROJECT <ArrowUpRight size={13} /></button></div></div>
