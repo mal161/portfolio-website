@@ -52,6 +52,26 @@ const projects = [
     solution: 'Built an offline-first PWA where every record saves to the phone (IndexedDB) and syncs to Supabase in the background, with row-level security, automatic breeding and health reminders (114-day gestation, heat checks, iron and weaning), daily push notifications, and a pig-business ledger kept separate from household spending. Designed phone-first, with a sidebar layout for laptops.',
     outcome: 'A working farm system in KSh with M-Pesa references, reports for profit and cost per pig, CSV and backup exports, and a test suite covering the sync and farm logic — deployable at no monthly cost.',
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Dexie (IndexedDB)', 'Supabase', 'Web Push', 'Vitest']
+  },
+  {
+    id: 'mizani', number: '06', category: 'SYSTEMS ENGINEERING', year: '2026', title: 'Mizani', subtitle: 'Case management for the Advocates Complaints Commission',
+    description: 'Mizani follows every complaint against an advocate in Kenya from filing to decision: one case number, one timeline of letters, documents and deadlines, and an audit log nobody can edit. Built for the KISP × GDSAI 2026 hackathon.', image: '/assets/mizani.jpg', imageAlt: 'Mizani home page for the Advocates Complaints Commission, with options to file a complaint, track a case, see your cases, or respond as an advocate.', imageWidth: 1920, imageHeight: 1008,
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'AI triage', 'SMS & USSD'],
+    challenge: 'Complaints against advocates move between complainants, Commission staff, the advocate and the commissioners, and much of it happens on paper and by phone. Complainants struggle to find out where their case stands, and staff have to track deadlines, letters and scanned evidence by hand.',
+    solution: 'Built one system with a portal for each party: complainants file and follow their case online, by SMS or on USSD in English or Kiswahili; staff work from queues with walk-in intake, routing and deadlines behind MFA sign-in; advocates receive a formal notice and respond; commissioners record hearings, decisions and tribunal referrals. An optional AI step suggests a category and urgency after removing personal details, and scanned documents are read in the background in parts through my own OCR service, soma-OCR. Postgres row-level security decides who sees what.',
+    outcome: 'A working system live on Vercel with demo data, covered by unit, database and end-to-end tests, and a handover pack so the Commission could run it themselves.',
+    stack: ['Next.js 15', 'TypeScript', 'Supabase (Postgres, Auth, Storage)', 'Row-level security', 'next-intl', "Africa's Talking", 'Claude / OpenAI-compatible AI', 'Vitest', 'Playwright'],
+    links: [{ label: 'VISIT THE LIVE SITE', href: 'https://mizani-beryl.vercel.app' }, { label: 'READ THE CODE', href: 'https://github.com/mal161/mizani' }]
+  },
+  {
+    id: 'soma-ocr', number: '07', category: 'OPEN SOURCE', year: '2026', title: 'soma-OCR', subtitle: 'A self-hosted OCR service for scanned documents',
+    description: 'soma-OCR reads scanned PDFs and photos of documents and returns the text page by page, with a confidence score. It runs as one Docker image, stores nothing, and reads English and Kiswahili.', image: '/assets/soma-ocr.png', imageAlt: 'soma-OCR overview page showing the instance status, Tesseract engine, English and Kiswahili languages and file limits.', imageWidth: 1920, imageHeight: 1008,
+    tags: ['Python', 'FastAPI', 'Tesseract', 'Docker', 'React'],
+    challenge: 'Mizani needed to read scanned complaint letters and evidence, but sending legal documents to a third-party OCR API was not acceptable. There was no simple service that a small organisation could host on its own server.',
+    solution: 'Built an HTTP service on FastAPI and Tesseract 5 with per-client API keys, page and size limits, and logs that never contain document text or file names. A streaming endpoint sends each page as soon as it is read. The web console shows the instance status and has a playground that splits long PDFs in the browser and reads them part by part.',
+    outcome: 'An Apache-2.0 service live on Vercel and used by Mizani, with OpenAPI docs and a one-command Docker setup.',
+    stack: ['Python', 'FastAPI', 'Tesseract 5', 'pypdfium2', 'Docker', 'React', 'TypeScript', 'Vite', 'shadcn/ui', 'pdf-lib'],
+    links: [{ label: 'VISIT THE LIVE SITE', href: 'https://soma-ocr.vercel.app' }, { label: 'READ THE CODE', href: 'https://github.com/mal161/soma-OCR' }]
   }
 ];
 
@@ -184,6 +204,7 @@ function CaseStudy({ project, onClose, onNext, onPrev }) {
         <div className="case-description">{project.description}</div>
         <div className="case-story"><div className="story-block"><span className="story-index">01</span><div><h3>The challenge</h3><p>{project.challenge}</p></div></div><div className="story-block"><span className="story-index">02</span><div><h3>The approach</h3><p>{project.solution}</p></div></div><div className="story-block"><span className="story-index">03</span><div><h3>The result</h3><p>{project.outcome}</p></div></div></div>
         <div className="case-stack"><span className="eyebrow">BUILT WITH</span><div className="tag-list">{project.stack.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div></div>
+        {project.links && <div className="case-links">{project.links.map((link) => <a className="text-link" key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label} <ArrowUpRight size={13} /></a>)}</div>}
         <div className="case-pagination"><button className="case-pager" onClick={onPrev}><ArrowLeft size={16} /><span>PREVIOUS PROJECT</span></button><button className="case-pager case-pager-next" onClick={onNext}><span>NEXT PROJECT</span><ArrowRight size={16} /></button></div>
       </div>
     </article>
@@ -197,9 +218,9 @@ function Projects() {
   const close = () => setActive(null);
   const current = projects.find((project) => project.id === active);
   return <section id="projects" className="section projects-section" aria-labelledby="projects-title"><SectionMarker number="02">A FEW THINGS I'VE MADE</SectionMarker>
-    <div className="projects-heading"><div><div className="eyebrow">THOUGHTFULLY BUILT, MADE TO WORK</div><h2 id="projects-title">Selected <span>work.</span></h2></div><p>Software projects spanning parking operations, e-commerce, farm management, APIs, and product management.</p></div>
+    <div className="projects-heading"><div><div className="eyebrow">THOUGHTFULLY BUILT, MADE TO WORK</div><h2 id="projects-title">Selected <span>work.</span></h2></div><p>Software projects spanning parking operations, e-commerce, farm management, legal case management, document OCR, APIs, and product management.</p></div>
     <div className="project-list">{projects.map((project) => <article className="project-card" key={project.id}>
-      <button className="project-visual" onClick={() => select(project.id)} aria-label={`Open ${project.title} case study`}><div className={`project-image ${project.image ? '' : 'project-image-empty'}`}>{project.image ? <img src={project.image} alt={project.imageAlt} width={project.imageWidth} height={project.imageHeight} decoding="async" loading="lazy" /> : <div className="project-soon"><span>MEDIA COMING SOON</span><Layers3 size={42} /><span>JASIRI / 2026</span></div>}</div><span className="visual-topline"><span>AM / WORK—{project.number}</span><span>↗</span></span><span className="visual-open"><span>VIEW CASE STUDY</span><ArrowUpRight size={14} /></span><span className="project-image-shade" /></button>
+      <button className="project-visual" onClick={() => select(project.id)} aria-label={`Open ${project.title} case study`}><div className={`project-image ${project.image ? '' : 'project-image-empty'}`}>{project.image ? <img src={project.image} alt={project.imageAlt} width={project.imageWidth} height={project.imageHeight} decoding="async" loading="lazy" /> : <div className="project-soon"><span>MEDIA COMING SOON</span><Layers3 size={42} /><span>JASIRI / 2026</span></div>}</div><span className="visual-topline"><span>AM / WORK—{project.number}</span><span>↗</span></span><span className="project-image-shade" /></button>
       <div className="project-info"><div className="project-meta"><span><i>{project.number}</i> / {project.category}</span><span>{project.year}</span></div><button className="project-title-button" onClick={() => select(project.id)}><h3>{project.title}</h3><ArrowUpRight size={20} /></button><div className="project-subtitle">{project.subtitle}</div><p className="project-description">{project.description}</p><div className="project-bottom"><div className="tag-list">{project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div><button className="text-link" onClick={() => select(project.id)}>EXPLORE PROJECT <ArrowUpRight size={13} /></button></div></div>
     </article>)}</div>
     {current && <CaseStudy project={current} onClose={close} onNext={() => change(1)} onPrev={() => change(-1)} />}
@@ -239,7 +260,7 @@ function Technology() {
 
 function Experience() {
   return <section id="experience" className="section experience-section" aria-labelledby="experience-title"><SectionMarker number="05">WHERE THE WORK HAPPENED</SectionMarker>
-    <div className="experience-heading"><div><div className="eyebrow">THE PATH SO FAR</div><h2 id="experience-title">Experience<span>.</span></h2></div><div className="experience-aside"><span className="status-dot" />OPEN TO OPPORTUNITIES &amp; COLLABORATIONS</div></div>
+    <div className="experience-heading"><div><div className="eyebrow">THE PATH SO FAR</div><h2 id="experience-title">Experience<span>.</span></h2></div></div>
     <div className="timeline">{experience.map((item, i) => <article className="timeline-item" key={item.role}><div className="timeline-marker"><span>0{i + 1}</span><i /></div><div className="timeline-dates">{item.dates}</div><div className="timeline-content"><div><h3>{item.role}</h3><div className="timeline-company">{item.company}</div></div><p>{item.description}</p></div><span className="timeline-arrow">↗</span></article>)}</div>
   </section>;
 }
@@ -252,12 +273,12 @@ function Process() {
 }
 
 function CodeNote() {
-  return <section className="code-note" aria-labelledby="code-note-title"><div className="code-note-bg" /><div className="code-note-main"><div className="eyebrow"><span className="online-mark" /> BACKED BY REAL CODE</div><h2 id="code-note-title">Every project here exists<br />as a <span>repository,</span><br />not a mockup.</h2><p>Commits, branches, and issues are part of how I work. The source is the honest version of a portfolio — read it if you want to see how these systems are actually put together.</p><a className="button button-outline code-link" href="https://github.com/mal161" target="_blank" rel="noreferrer">Explore the code <GithubMark size={16} /><ArrowUpRight size={13} /></a></div><div className="code-note-side"><div className="repo-chip"><span className="repo-chip-dot" /><span>MAL161 / OPEN SOURCE</span><ArrowUpRight size={13} /></div><div className="code-window"><div className="code-window-bar"><div><i /><i /><i /></div><span>building_something_real.js</span><ArrowUpRight size={13} /></div><pre><span className="code-muted">01</span> <span className="code-keyword">const</span> idea = <span className="code-string">"a real problem"</span>;
+  return <section className="code-note" aria-labelledby="code-note-title"><div className="code-note-bg" /><div className="code-note-main"><div className="eyebrow"><span className="online-mark" /> BACKED BY REAL CODE</div><h2 id="code-note-title">Every project here exists<br />as a <span>repository,</span><br />not a mockup.</h2><p>Commits, branches, and issues are part of how I work. The source is the honest version of a portfolio — read it if you want to see how these systems are actually put together.</p><a className="button button-outline code-link" href="https://github.com/mal161" target="_blank" rel="noreferrer">Explore the code <GithubMark size={16} /><ArrowUpRight size={13} /></a></div><div className="code-note-side"><div className="code-window"><div className="code-window-bar"><div><i /><i /><i /></div><span>building_something_real.js</span><ArrowUpRight size={13} /></div><pre><span className="code-muted">01</span> <span className="code-keyword">const</span> idea = <span className="code-string">"a real problem"</span>;
 <span className="code-muted">02</span> <span className="code-keyword">const</span> work = <span className="code-fn">build</span>(idea);
 <span className="code-muted">03</span>
 <span className="code-muted">04</span> <span className="code-keyword">if</span> (work.<span className="code-prop">ships</span>) {'{'}
 <span className="code-muted">05</span>   <span className="code-fn">keepImproving</span>(work);
-<span className="code-muted">06</span> {'}'}</pre><div className="code-window-foot"><span><i /> MAIN BRANCH</span><span>COMMIT — PRESENT</span></div></div><div className="code-side-foot"><span>REAL CODE / REAL PROBLEMS</span><span>↗</span></div></div></section>;
+<span className="code-muted">06</span> {'}'}</pre><div className="code-window-foot"><span><i /> MAIN BRANCH</span><span>COMMIT — PRESENT</span></div></div></div></section>;
 }
 
 function Contact() {
@@ -281,7 +302,6 @@ function Contact() {
       <div className="contact-side"><p>Have a project in mind, a problem that needs solving, or just want to connect? I’d love to hear about it.</p><a className="contact-email" href="mailto:alexmwangi9999@gmail.com">alexmwangi9999@gmail.com <ArrowUpRight size={19} /></a><a className="contact-phone" href="tel:+254768354823"><Phone size={15} /> <span>0768 354 823</span><ArrowUpRight size={15} /></a><div className="contact-links"><a href="https://www.linkedin.com/in/alex-mwangi-b4a2b4316/" target="_blank" rel="noreferrer"><LinkedinMark size={15} /> CONNECT ON LINKEDIN <ExternalLink size={12} /></a><a href="https://github.com/mal161" target="_blank" rel="noreferrer"><GithubMark size={15} /> SEE THE REPOSITORIES <ExternalLink size={12} /></a></div></div>
     </div>
     <a className="whatsapp-cta" href="https://wa.me/254768354823?text=Hi%20Alex%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noreferrer"><span className="whatsapp-icon"><MessageCircle size={22} /></span><span className="whatsapp-copy"><span className="eyebrow">PREFER A QUICK CHAT?</span><strong>Message me on WhatsApp</strong><span>Reach me directly at 0768 354 823</span></span><span className="whatsapp-action">CHAT ON WHATSAPP <ArrowUpRight size={16} /></span></a>
-    <a className="contact-cta" href="#contact-form"><span>START A CONVERSATION</span><span className="contact-cta-icon"><ArrowUpRight size={20} /></span></a>
     <div className="contact-form-wrap" id="contact-form">
       <div className="contact-form-heading"><div className="eyebrow">TELL ME A LITTLE ABOUT IT</div><h3>Let’s talk<span>.</span></h3><p>Share a few details and your email app will open with your message ready to send.</p></div>
       <form className="contact-form" onSubmit={handleSubmit}>
@@ -295,7 +315,7 @@ function Contact() {
   </section>;
 }
 function Footer() {
-  return <footer className="site-footer"><div className="footer-top"><div className="footer-identity"><a href="#top">Alex Mwangi<span>®</span></a><span>Full-Stack Developer · Software Engineer</span><span>Kenya <i>↘</i></span></div><div className="footer-status"><span className="status-dot" />AVAILABLE FOR OPPORTUNITIES &amp; COLLABORATIONS</div><div className="footer-socials"><a href="https://github.com/mal161" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={12} /></a><a href="https://www.linkedin.com/in/alex-mwangi-b4a2b4316/" target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight size={12} /></a><a href="mailto:alexmwangi9999@gmail.com">EMAIL <ArrowUpRight size={12} /></a></div></div><div className="footer-bottom"><span>© 2026 ALEX MWANGI</span><span>DESIGNED &amp; BUILT WITH INTENTION <span className="footer-star" aria-hidden="true"><Layers3 size={12} strokeWidth={1.5} /></span></span><a href="#top">BACK TO THE TOP <ArrowUpRight size={12} /></a></div></footer>;
+  return <footer className="site-footer"><div className="footer-top"><div className="footer-identity"><a href="#top">Alex Mwangi<span>®</span></a><span>Full-Stack Developer · Software Engineer</span><span>Kenya <i>↘</i></span></div><div className="footer-status"><span className="status-dot" />AVAILABLE FOR OPPORTUNITIES &amp; COLLABORATIONS</div><div className="footer-socials"><a href="https://github.com/mal161" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={12} /></a><a href="https://www.linkedin.com/in/alex-mwangi-b4a2b4316/" target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight size={12} /></a><a href="mailto:alexmwangi9999@gmail.com">EMAIL <ArrowUpRight size={12} /></a></div></div><div className="footer-bottom"><span>© 2026 ALEX MWANGI</span><a href="#top">BACK TO THE TOP <ArrowUpRight size={12} /></a></div></footer>;
 }
 
 function App() {

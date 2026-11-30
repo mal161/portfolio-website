@@ -139,3 +139,23 @@ body::-webkit-scrollbar{display:none;width:0;height:0}
 .code-note-main,.code-note-side{min-width:0}
 .code-note-main h2{max-width:100%;overflow-wrap:break-word}
 @media(max-width:700px){.code-note-main h2{font-size:clamp(34px,8.8vw,50px);line-height:1.08}}
+
+/* ===== Refinement pass 3 ===== */
+/* Screenshots are the evidence: show them in true colour, no dark wash */
+.project-image>img,.case-art>img{filter:none}
+.project-card:hover .project-image>img{filter:none}
+.project-image::after{background:none}
+.case-art::after{background:linear-gradient(0deg,rgba(8,7,5,.55),transparent 30%)}
+.project-visual{transition:border-color .2s}
+.project-card:hover .project-visual{border-color:rgba(247,162,62,.55)}
+.project-image-shade{display:none}
+
+/* Status dot: still, no pulsing ring */
+.status-dot::after,.online-mark::after{display:none}
+
+/* Code window: lose the fake traffic lights */
+.code-window-bar>div{display:none}
+
+/* Live site and source links in a case study */
+.case-links{display:flex;flex-wrap:wrap;gap:12px 28px;padding:0 0 28px}
+.case-links .text-link{text-decoration:none}
